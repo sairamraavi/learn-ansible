@@ -1,0 +1,20 @@
+---
+- name: Install Nginx and start nginx 
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Update the apt package
+      ansible.builtin.apt:
+        update_cache: yes
+    
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Start the nginx
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: started
+        enabled: true
